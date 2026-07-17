@@ -23,6 +23,6 @@ mybatis-plus:
 
 deepseek:
   api:
-    key: "1"
+    key: "sk-2e27c3f643b146b1aa55d9db06cba93e"
     url: "https://api.deepseek.com/v1/chat/completions"
     model: "deepseek-chat"
