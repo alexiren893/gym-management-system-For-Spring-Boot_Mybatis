@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.http.MediaType;
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
@@ -20,10 +21,8 @@ public class SessionAuthInterceptor  implements HandlerInterceptor {
         this.objectMapper = objectMapper;
     }
 
-    private Boolean isPublicApi(String uri){
-        return uri == null
-                || uri.startsWith("/api")
-                || uri.startsWith("/api/adminLogin")
+    private Boolean isPublicApi(@NonNull String uri){
+        return  uri.startsWith("/api/adminLogin")
                 || uri.startsWith("/api/userLogin")
                 || uri.startsWith("/api/logout");
     }

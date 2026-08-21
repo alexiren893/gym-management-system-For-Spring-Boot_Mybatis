@@ -26,8 +26,6 @@ public class ApiUserController {
         this.memberService = memberService;
     }
 
-
-
     @GetMapping("/toApplyClass")
     public ResponseEntity<Map<String, Object>> toApplyClass() {
         Map<String, Object> result = new HashMap<>();
@@ -41,24 +39,6 @@ public class ApiUserController {
         Map<String, Object> result = new HashMap<>();
         result.put("success", true);
         result.put("classOrderList", classOrderService.listByMemberAccount((Integer) session.getAttribute("memberAccount")));
-        return ResponseEntity.ok(result);
-    }
-
-    @PostMapping("/applyClass")
-    public ResponseEntity<Map<String, Object>> applyClass(@RequestParam("classId") Integer classId, HttpSession session) {
-        Map<String, Object> result = new HashMap<>();
-        ClassTable classTableServiceById = classTableService.getById(classId);
-        Member memberInfo = (Member) session.getAttribute("member");
-        classOrderService.insertByClassTableWithMemberName(classTableServiceById, memberInfo.getMemberName(), memberInfo.getMemberAccount());
-        result.put("success", true);
-        return ResponseEntity.ok(result);
-    }
-
-    @PostMapping("/delUserClass")
-    public ResponseEntity<Map<String, Object>> delUserClass(@RequestParam("classOrderId") Integer classId, HttpSession session) {
-        Map<String, Object> result = new HashMap<>();
-        classOrderService.deleteByClassOrderIdWithMemberAccount(classId, (Integer) session.getAttribute("memberAccount"));
-        result.put("success", true);
         return ResponseEntity.ok(result);
     }
 
@@ -83,7 +63,23 @@ public class ApiUserController {
     }
 
 
+    @PostMapping("/applyClass")
+    public ResponseEntity<Map<String, Object>> applyClass(@RequestParam("classId") Integer classId, HttpSession session) {
+        Map<String, Object> result = new HashMap<>();
+        ClassTable classTableServiceById = classTableService.getById(classId);
+        Member memberInfo = (Member) session.getAttribute("member");
+        classOrderService.insertByClassTableWithMemberName(classTableServiceById, memberInfo.getMemberName(), memberInfo.getMemberAccount());
+        result.put("success", true);
+        return ResponseEntity.ok(result);
+    }
 
+    @PostMapping("/delUserClass")
+    public ResponseEntity<Map<String, Object>> delUserClass(@RequestParam("classOrderId") Integer classId, HttpSession session) {
+        Map<String, Object> result = new HashMap<>();
+        classOrderService.deleteByClassOrderIdWithMemberAccount(classId, (Integer) session.getAttribute("memberAccount"));
+        result.put("success", true);
+        return ResponseEntity.ok(result);
+    }
 
 
     private static Map<String, Object> loginSuccess() {
